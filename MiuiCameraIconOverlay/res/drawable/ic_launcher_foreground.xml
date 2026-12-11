@@ -6,72 +6,103 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Camera body -->
+    <!-- Outer crisp white ring -->
     <path
-        android:pathData="M46.2,34.5C44.9,34.5 43.7,35.2 43.1,36.4L41.4,39.8H34C30.7,39.8 28,42.5 28,45.8V68.5C28,71.8 30.7,74.5 34,74.5H74C77.3,74.5 80,71.8 80,68.5V45.8C80,42.5 77.3,39.8 74,39.8H66.6L64.9,36.4C64.3,35.2 63.1,34.5 61.8,34.5H46.2Z">
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,54m-26.5,0a26.5,26.5 0,1 1,53 0a26.5,26.5 0,1 1,-53 0" />
+
+    <!-- Deep black outer barrel -->
+    <path android:pathData="M54,54m-23.5,0a23.5,23.5 0,1 1,47 0a23.5,23.5 0,1 1,-47 0">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:endX="54"
-                android:endY="74.5"
+                android:endY="77.5"
                 android:startX="54"
-                android:startY="34.5"
+                android:startY="30.5"
                 android:type="linear">
                 <item
-                    android:color="#FFF5F7FA"
+                    android:color="#FF121418"
                     android:offset="0" />
                 <item
-                    android:color="#FFDDE2E8"
+                    android:color="#FF050608"
                     android:offset="1" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Subtle top-left accent dot -->
-    <path
-        android:fillColor="#FFE53935"
-        android:pathData="M34.5,46.2m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0" />
-
-    <!-- Outer metallic lens ring -->
-    <path
-        android:fillColor="#FF3A404A"
-        android:pathData="M54,57.2m-14.5,0a14.5,14.5 0,1 1,29 0a14.5,14.5 0,1 1,-29 0" />
-
-    <!-- Inner lens bezel -->
-    <path
-        android:fillColor="#FF1B1F26"
-        android:pathData="M54,57.2m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
-
-    <!-- Coated glass lens -->
-    <path android:pathData="M54,57.2m-9.2,0a9.2,9.2 0,1 1,18.4 0a9.2,9.2 0,1 1,-18.4 0">
+    <!-- Brushed dark-silver concentric ring -->
+    <path android:pathData="M54,54m-17.5,0a17.5,17.5 0,1 1,35 0a17.5,17.5 0,1 1,-35 0">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:endX="63"
-                android:endY="66"
-                android:startX="45"
-                android:startY="48"
+                android:endX="54"
+                android:endY="71.5"
+                android:startX="54"
+                android:startY="36.5"
                 android:type="linear">
                 <item
-                    android:color="#FF2979FF"
+                    android:color="#FF525863"
                     android:offset="0" />
                 <item
-                    android:color="#FF0D47A1"
+                    android:color="#FF22262D"
+                    android:offset="0.5" />
+                <item
+                    android:color="#FF454B56"
                     android:offset="1" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Aperture center -->
+    <!-- Inner dark recess -->
     <path
-        android:fillColor="#FF0A192F"
-        android:pathData="M54,57.2m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" />
+        android:fillColor="#FF080A0D"
+        android:pathData="M54,54m-11.8,0a11.8,11.8 0,1 1,23.6 0a11.8,11.8 0,1 1,-23.6 0" />
 
-    <!-- Specular lens glint -->
+    <!-- Glossy 3D center lens dome -->
+    <path android:pathData="M54,54m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="62"
+                android:startX="54"
+                android:startY="46"
+                android:type="linear">
+                <item
+                    android:color="#FF2D323B"
+                    android:offset="0" />
+                <item
+                    android:color="#FF07090C"
+                    android:offset="0.65" />
+                <item
+                    android:color="#FF1E2229"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top glossy dome highlight -->
     <path
-        android:fillAlpha="0.7"
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M50.5,53.6m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+        android:fillAlpha="0.65"
+        android:pathData="M48.5,51.2C48.5,48.5 50.9,46.8 54,46.8C57.1,46.8 59.5,48.5 59.5,51.2C57.8,50.2 56,49.8 54,49.8C52,49.8 50.2,50.2 48.5,51.2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="51.2"
+                android:startX="54"
+                android:startY="46.8"
+                android:type="linear">
+                <item
+                    android:color="#FFFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#00FFFFFF"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle bottom dome rim reflection -->
     <path
-        android:fillAlpha="0.35"
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M57.2,60.5m-1.1,0a1.1,1.1 0,1 1,2.2 0a1.1,1.1 0,1 1,-2.2 0" />
+        android:fillAlpha="0.45"
+        android:fillColor="#FFA1AAB8"
+        android:pathData="M49.5,58.8C50.7,60.3 52.3,61 54,61C55.7,61 57.3,60.3 58.5,58.8C57.2,59.5 55.7,59.9 54,59.9C52.3,59.9 50.8,59.5 49.5,58.8Z" />
 </vector>

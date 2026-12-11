@@ -5,14 +5,14 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Monochrome camera body with cutout lens ring (evenOdd) -->
+    <!-- Outer lens ring (evenOdd cutout) -->
     <path
         android:fillColor="#FFFFFFFF"
         android:fillType="evenOdd"
-        android:pathData="M46.2,34.5C44.9,34.5 43.7,35.2 43.1,36.4L41.4,39.8H34C30.7,39.8 28,42.5 28,45.8V68.5C28,71.8 30.7,74.5 34,74.5H74C77.3,74.5 80,71.8 80,68.5V45.8C80,42.5 77.3,39.8 74,39.8H66.6L64.9,36.4C64.3,35.2 63.1,34.5 61.8,34.5H46.2ZM54,44.7A12.5,12.5 0,1 0,54 69.7A12.5,12.5 0,1 0,54 44.7ZM34.5,44A2.2,2.2 0,1 0,34.5 48.4A2.2,2.2 0,1 0,34.5 44Z" />
+        android:pathData="M54,28.5A25.5,25.5 0,1 0,54 79.5A25.5,25.5 0,1 0,54 28.5ZM54,36.5A17.5,17.5 0,1 1,54 71.5A17.5,17.5 0,1 1,54 36.5Z" />
 
-    <!-- Inner lens circle -->
+    <!-- Center lens dome -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M54,57.2m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0" />
+        android:pathData="M54,54m-9.5,0a9.5,9.5 0,1 1,19 0a9.5,9.5 0,1 1,-19 0" />
 </vector>
