@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer lens ring (evenOdd cutout) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,28.5A25.5,25.5 0,1 0,54 79.5A25.5,25.5 0,1 0,54 28.5ZM54,36.5A17.5,17.5 0,1 1,54 71.5A17.5,17.5 0,1 1,54 36.5Z" />
+
+    <!-- Center lens dome -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,54m-9.5,0a9.5,9.5 0,1 1,19 0a9.5,9.5 0,1 1,-19 0" />
+</vector>
