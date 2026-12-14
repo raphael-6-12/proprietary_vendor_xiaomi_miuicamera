@@ -6,9 +6,16 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/xiaomi/miuicamera
 
 PRODUCT_PACKAGES += \
+    libSNPX \
+    libc++_snpx_c \
+    libmiocr \
     libsnpe_dsp_domains_v2 \
     libswregistrationalgo \
     MiuiCamera \
     MiuiCameraIconOverlay \
     MiuiExtraPhoto \
     MiuiScanner
+
+# OCR models for libmiocr (SNPE 2.13 DLCs), from the houji ODM image.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/miuicamera/proprietary/odm/etc/camera/ocr_aio:$(TARGET_COPY_OUT_ODM)/etc/camera/ocr_aio
