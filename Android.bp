@@ -92,16 +92,10 @@ cc_prebuilt_library_shared {
     soc_specific: true,
 }
 
-// OCR (Documents mode and text detection in Photo): libmiocr_wrapper in the APK
-// loads the vendor public library libmiocr, taken from the Leica vendor
-// (firebird11 android_vendor_xiaomi_miuicamera 17.0-raphael). It uses the
-// SNPE 2.x C API, while raphael's own libSNPE.so is 1.x and stays for the
-// camera HAL. libSNPX is the SNPE 2.13 runtime from the houji (OS1 24.5.10)
-// ODM image with its SONAME and libmiocr's DT_NEEDED renamed libSNPE.so ->
-// libSNPX.so (same length, edited in .dynstr), so both versions can live in
-// /vendor/lib64. libSNPX needs __emutls_get_address, which raphael's
-// libc++_shared.so does not export, so it links houji's ODM libc++_shared.so,
-// renamed the same way to libc++_snpx_c.so.
+// Vendor public libraries MiuiCamera 6 links (configs/public.libraries-xiaomi.txt in
+// device/xiaomi/miuicamera): libmiocr for OCR (libmiocr_wrapper) and
+// libmialgo_ai_vision (needs libMNN) for libmialgo_saliency. Taken from the
+// Leica vendor (firebird11 android_vendor_xiaomi_miuicamera 17.0-raphael).
 
 cc_prebuilt_library_shared {
     name: "libmiocr",
@@ -113,6 +107,73 @@ cc_prebuilt_library_shared {
         android_arm64: {
             srcs: [
                 "proprietary/vendor/lib64/libmiocr.so",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmialgo_ai_vision",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libmialgo_ai_vision.so",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libMNN",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libMNN.so",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+
+// SNPE 2.x runtime for the libraries above that use the SNPE C API (libmiocr,
+// libxmi_slow_motion_mein). raphael's own libSNPE.so is 1.x and stays for the
+// camera HAL. Taken from the houji (OS1 24.5.10) ODM image; its SONAME and the
+// DT_NEEDED entries of its users are renamed libSNPE.so -> libSNPX.so (same
+// length, edited in .dynstr) so both versions can live in /vendor/lib64.
+// libxmi_slow_motion_mein (slow motion interpolation) is from the same image.
+// libSNPX needs __emutls_get_address, which raphael's libc++_shared.so does
+// not export, so it links houji's ODM libc++_shared.so, renamed the same way
+// to libc++_snpx_c.so.
+
+cc_prebuilt_library_shared {
+    name: "libc++_snpx_c",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libc++_snpx_c.so",
             ],
         },
     },
@@ -142,7 +203,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libc++_snpx_c",
+    name: "libxmi_slow_motion_mein",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -150,7 +211,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/libc++_snpx_c.so",
+                "proprietary/vendor/lib64/libxmi_slow_motion_mein.so",
             ],
         },
     },
