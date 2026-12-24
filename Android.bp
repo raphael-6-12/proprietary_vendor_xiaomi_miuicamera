@@ -220,3 +220,21 @@ cc_prebuilt_library_shared {
     prefer: true,
     soc_specific: true,
 }
+
+// raphael's MIUI 12.5 algorithm engine (V12.5.6.0.RFKCNXM vendor/lib64), used
+// by libcom.xiaomi.camera.algojni for parallel processing.
+cc_prebuilt_library_shared {
+    name: "libmialgoengine",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libmialgoengine.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    soc_specific: true,
+}

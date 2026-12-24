@@ -10,6 +10,7 @@ PRODUCT_PACKAGES += \
     libSNPX \
     libc++_snpx_c \
     libmialgo_ai_vision \
+    libmialgoengine \
     libmiocr \
     libsnpe_dsp_domains_v2 \
     libxmi_slow_motion_mein \
